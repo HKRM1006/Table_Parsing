@@ -1,15 +1,19 @@
 __pycache__/
+AGENTS.md
 *.py[cod]
 *$py.class
 *.so
 .Python
+*.egg-info/
+build/
+dist/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
 .venv/
-
+.venv-paddle/
 
 data/*
 !data/converter.py
@@ -43,6 +47,13 @@ weights/
 saved_models/
 runs/
 experiments/
+outputs_tmp/
+input_tmp/
+output/
+outputs/
+temp/
+tmp/
+crops/
 
 *.log
 logs/
@@ -50,24 +61,9 @@ tensorboard/
 wandb/
 .mlflow/
 
-output/
-outputs/
-results/
-temp/
-tmp/
-crops/
-*.xlsx
-*.csv
-*.json
-*.html
-*.tex
-*.jsonl
-!benchmark_result/*.json
-!benchmark_result/*.jsonl
-
-
-test*
-.ipynb_checkpoints
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 */.ipynb_checkpoints/*
 
 .vscode/
@@ -80,8 +76,6 @@ test*
 .DS_Store
 Thumbs.db
 
-
 .env
 .env.local
 secrets.json
-

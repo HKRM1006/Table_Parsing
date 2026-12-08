@@ -8,6 +8,13 @@ reproduced or referenced here as required by their licenses.
 
 ## 1. GriTS (Grid Table Similarity) - Table Transformer
 
+The table parsing pipeline also uses the Table Transformer postprocessor and
+inference helpers from Microsoft revision `16d124f616109746b7785f03085100f1f6247575`.
+The adapted files are `scr/utils/tatr_postprocess.py` and `scr/utils/_tatr_inference.py`.
+The [original MIT license](scr/utils/TATR_LICENSE) accompanies both files.
+Inference also uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)
+and [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE).
+
 - **Project:** Table Transformer (TATR) / PubTables-1M / GriTS
 - **Source:** https://github.com/microsoft/table-transformer
 - **Copyright:** Copyright (c) Microsoft Corporation

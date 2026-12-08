@@ -1,0 +1,74 @@
+# Default configuration for table-parsing (no hardcoded machine paths).
+# Override via environment variables (PT1M_ROOT, RUNS_ROOT, CKPT_ROOT, AUG_ROOT)
+# or CLI dotted overrides (e.g. device=cuda td_conf=0.5).
+
+default_preset: E2E_final
+
+weights:
+  yolo26n:
+    path: ${TD_WEIGHTS:-Note/best.pt}
+  faster_rcnn:
+    path: ${FASTER_RCNN_WEIGHTS:-Note/Faster R-CNN/best_faster_rcnn.pt}
+  tatr_det:
+    path: ${CKPT_ROOT:-checkpoints}/tatr_det
+    hf_id: microsoft/table-transformer-detection
+  tatr_pub:
+    path: ${CKPT_ROOT:-checkpoints}/tatr
+    hf_id: microsoft/table-transformer-structure-recognition-v1.1-pub
+    hf_revision: main
+
+augmentation:
+  mode: A4
+  seed: 42
+  skew_angles_deg: [1.0, 2.0, 3.0, 5.0]
+  jpeg_quality_min: 45
+  jpeg_quality_max: 85
+
+defaults:
+  pt1m_root: ${PT1M_ROOT:-data/raw/PubTables-1M}
+  runs_root: ${RUNS_ROOT:-runs}
+  ckpt_root: ${CKPT_ROOT:-checkpoints}
+  aug_root: ${AUG_ROOT:-data/aug}
+  manifest_dir: data/manifests
+
+  td_arch: yolo
+  td_weights: ${TD_WEIGHTS:-Note/best.pt}
+  td_conf: 0.5
+  td_ap_conf: 0.001
+  td_iou: 0.5
+  td_imgsz: 640
+  td_fusion: null
+  td_refine: null
+  td_wbt: null
+  td_raw_cache_root: null
+  td_tau: 13.862749919121029
+
+  tsr_arch: tatr
+  tsr_checkpoint: ${CKPT_ROOT:-checkpoints}/tatr
+  tsr_max_size: 1000
+  tsr_thresholds:
+    table: 0.5
+    table column: 0.5
+    table column header: 0.5
+    table projected row header: 0.5
+    table row: 0.5
+    table spanning cell: 0.5
+  tsr_grid: null
+  tsr_raw_cache_root: null
+  tsr_stress: null
+
+  ocr_device: cpu
+  ocr_lang: en
+  ocr_mode: crop_assign
+  ocr_rec_batch_size: 16
+  ocr_cache_root: null
+  ocr_clsa: null
+
+  device: cpu
+  batch_size: 16
+  padding: 3
+  seed: 42
+  bootstrap_n: 2000
+  border_full: 0.8
+  borderless: 0.2
+  grid_teds_threshold: 0.95

@@ -1,0 +1,133 @@
+# Frozen experiment presets sourced from DACN/results/frozen_configs.json
+# and DACN/experiments/round2_20261207/r2_tables.json.
+
+presets:
+  T0:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion: null
+    td_refine: null
+    td_wbt: null
+    td_tau: 13.862749919121029
+
+  T1:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion: null
+    td_refine:
+      mode: snap_in
+      dilate_h_ratio: 0.8
+      gap_ratio: 2.5
+      margin: 0
+      max_expand: 8
+      max_shrink: 16
+    td_tau: 13.862749919121029
+
+  T2:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion: null
+    td_refine: null
+    td_tau: 13.862749919121029
+
+  T4:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion:
+      method: median
+      iou_thr: 0.8
+      s_min: 0.1
+      scales: [640, 800, 960]
+    td_refine: null
+    td_tau: 13.862749919121029
+
+  S0:
+    tsr_thresholds:
+      table: 0.5
+      table column: 0.5
+      table column header: 0.5
+      table projected row header: 0.5
+      table row: 0.5
+      table spanning cell: 0.5
+    tsr_grid: null
+
+  S1_ocr:
+    tsr_thresholds:
+      table: 0.5
+      table column: 0.5
+      table column header: 0.5
+      table projected row header: 0.5
+      table row: 0.5
+      table spanning cell: 0.5
+    tsr_grid:
+      variant: both
+      min_gap: 10
+      snap_tol: 16
+      split_h_ratio: 1.5
+      straddle_frac: 0.5
+      on_conflict: keep
+    ocr_rec_batch_size: 16
+
+  E2E_baseline:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion: null
+    td_refine: null
+    td_wbt: null
+    td_tau: 13.862749919121029
+    tsr_thresholds:
+      table: 0.5
+      table column: 0.5
+      table column header: 0.5
+      table projected row header: 0.5
+      table row: 0.5
+      table spanning cell: 0.5
+    tsr_grid: null
+
+  E2E_final:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion:
+      method: median
+      iou_thr: 0.8
+      s_min: 0.1
+      scales: [640, 800, 960]
+    td_refine: null
+    td_wbt: null
+    td_tau: 13.862749919121029
+    tsr_thresholds:
+      table: 0.5
+      table column: 0.5
+      table column header: 0.5
+      table projected row header: 0.5
+      table row: 0.5
+      table spanning cell: 0.5
+    tsr_grid: null
+
+  R2_T1a_WBT:
+    td_conf: 0.5
+    td_iou: 0.5
+    td_imgsz: 640
+    td_fusion: null
+    td_refine: null
+    td_wbt:
+      gap_min_px: 4
+      ink_gray_thr: 225
+      ink_row_frac_thr: 0.02
+      max_trim_px: 8
+      outer_band_max_px: 20
+      trim_sides: tblr
+    td_tau: 13.862749919121029
+
+  R2_O1_CLSA:
+    ocr_clsa:
+      enabled: true
+      min_cols_crossed: 2
+      min_cell_x_overlap: 0.15
+      header_skip: false

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "table-parsing"
+version = "0.2.0"
+description = "Table Detection, Structure Recognition, OCR, and Reconstruction Pipeline"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "filelock>=3",
+    "lxml",
+    "apted",
+    "rapidfuzz",
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "pillow",
+    "pydantic>=2",
+    "scipy",
+    "tqdm",
+]
+
+[project.scripts]
+table-parsing = "main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"src.config" = ["*.yaml"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/models/tsr.py" = [
+    "BLE001", "E402", "E722", "F811", "PIE790", "PIE808", "RUF007", "RUF019", "S110",
+    "SIM102", "SIM201", "UP032",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: CPU tests without external data",
+    "integration: tests requiring fixtures or weights",
+    "gpu: tests requiring a GPU",
+]

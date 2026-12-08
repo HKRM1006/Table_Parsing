@@ -1,0 +1,5 @@
+paddlepaddle==3.3.0
+paddleocr==3.7.0
+paddlex==3.7.2
+numpy
+filelock>=3

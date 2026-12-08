@@ -1,0 +1,21 @@
+torch
+torchvision
+opencv-python
+ultralytics==8.4.183
+# Install PaddleOCR and PaddlePaddle in an isolated .venv-paddle environment (requirements/ocr.txt).
+pymupdf
+lxml
+tqdm
+apted
+rapidfuzz
+numpy
+pandas
+pyyaml
+pillow
+pycocotools
+ensemble-boxes==1.0.9
+pydantic>=2
+scipy
+timm
+transformers
+filelock>=3
