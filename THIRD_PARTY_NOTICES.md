@@ -1,31 +1,26 @@
 # Third-Party Notices
 
-This project includes or adapts code from the third-party
-projects listed below. The original copyright notices and license terms are
-reproduced or referenced here as required by their licenses.
+This project includes or adapts code and depends on models/libraries from the
+third-party projects listed below. Original copyright notices and license terms
+are reproduced or referenced here as required by their respective licenses.
 
 ---
 
-## 1. GriTS (Grid Table Similarity) - Table Transformer
+## 1. Table Transformer (TATR) — Microsoft Corporation
 
-The table parsing pipeline also uses the Table Transformer postprocessor and
-inference helpers from Microsoft revision `16d124f616109746b7785f03085100f1f6247575`.
-The adapted files are `scr/utils/tatr_postprocess.py` and `scr/utils/_tatr_inference.py`.
-The [original MIT license](scr/utils/TATR_LICENSE) accompanies both files.
-Inference also uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics/blob/main/LICENSE)
-and [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE).
-
-- **Project:** Table Transformer (TATR) / PubTables-1M / GriTS
+- **Project:** Table Transformer (TATR) / PubTables-1M
 - **Source:** https://github.com/microsoft/table-transformer
-- **Copyright:** Copyright (c) Microsoft Corporation
-  <!-- TODO: verify this line against the LICENSE file at the repo root and copy it exactly. -->
-- **License:** MIT
-- **Files used / adapted:** [e.g. src/grits.py — list exact files and functions]
-- **Modifications:** [Describe changes, or write "None"]
-- **Reference:** Smock, B., Pesala, R., Abraham, R. "GriTS: Grid table similarity
-  metric for table structure recognition." ICDAR 2023. https://arxiv.org/abs/2203.12555
+- **Revision:** `16d124f616109746b7785f03085100f1f6247575`
+- **Copyright:** `Copyright (c) Microsoft Corporation.`
+- **License:** MIT License (full text also included at [docs/TATR_LICENSE](docs/TATR_LICENSE))
+- **Files adapted:**
+  - `src/models/tsr.py` — adapts structure postprocessing and structure-to-cells conversion from upstream `src/postprocess.py` and `src/inference.py` (`align_headers`, `refine_table_structure`, `objects_to_structures`, `structure_to_cells`, and supporting postprocessing helpers).
+- **Modifications:**
+  - Consolidated upstream `postprocess.py` and `inference.py` helpers into `src/models/tsr.py` with unified `TSRModel` / `TATRTSR` inference wrappers.
+  - Replaced upstream `cells_to_html` (which emitted `<thead><th>` without `<tr>`) with a standalone HTML5-compliant `cells_to_html` in `src/reconstruction/html.py`.
+- **Reference:** Smock, B., Pesala, R., Abraham, R. "PubTables-1M: Towards comprehensive table extraction from unstructured documents." CVPR 2022; and "GriTS: Grid table similarity metric for table structure recognition." ICDAR 2023.
 
-```
+```text
 MIT License
 
 Copyright (c) Microsoft Corporation.
@@ -51,63 +46,32 @@ SOFTWARE.
 
 ---
 
-## 2. TEDS (Tree-Edit-Distance-based Similarity) - PubTabNet
+## 2. TEDS (Tree-Edit-Distance-based Similarity)
 
-- **Project:** PubTabNet (IBM Research)
-- **Source:** https://github.com/ibm-aur-nlp/PubTabNet (file: `src/metric.py`)
-- **Copyright:** Copyright 2020 IBM
-- **License:** Apache License, Version 2.0
-  (https://www.apache.org/licenses/LICENSE-2.0)
-- **Files used / adapted:** [e.g. src/metric.py — list exact files and functions]
-- **Modifications:** [Describe changes, or write "None"]
-  <!-- Apache-2.0 requires modified files to carry prominent notices that they were changed. -->
-- **Reference:** Zhong, X., ShafieiBavani, E., Jimeno Yepes, A. "Image-based table
-  recognition: data, model, and evaluation." https://arxiv.org/abs/1911.10683
-
-The original file header reads:
-
-```
-Copyright 2020 IBM
-Author: peter.zhong@au1.ibm.com
-
-This is free software; you can redistribute it and/or modify
-it under the terms of the Apache 2.0 License.
-
-This software is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-Apache 2.0 License for more details.
-```
-
-The full text of the Apache License 2.0 is included in
-`third_party/PubTabNet/LICENSE`.
-
-<!-- TODO: copy the LICENSE file from https://github.com/ibm-aur-nlp/PubTabNet/tree/master/src into that path. -->
-
-Any `NOTICE` file distributed with the original work, if present, must also be preserved.
+- **Reference:** Zhong, X., ShafieiBavani, E., Jimeno Yepes, A. "Image-based table recognition: data, model, and evaluation." ECCV 2020. https://arxiv.org/abs/1911.10683
+- **Implementation:** `src/metrics/teds.py` and `src/metrics/html_utils.py` implement the TEDS / TEDS-S metric directly using `apted`, `lxml`, and `rapidfuzz` (no source files from `ibm-aur-nlp/PubTabNet` are bundled).
 
 ---
 
-## 3. Dependencies of the code above
+## 3. Third-Party Runtime Dependencies (Not Bundled)
 
-The adapted TEDS code imports third-party packages (for example `apted`, `distance`,
-`lxml`, `tqdm`). They are not bundled here. If you distribute them with your
-product, list each one with its own license in this file.
+The following external packages are installed via `requirements/` and remain subject to their respective licenses:
 
-<!-- TODO: run a license scanner (pip-licenses, scancode-toolkit) and add entries. -->
+| Package | License |
+|---|---|
+| Ultralytics YOLO (`ultralytics`) | AGPL-3.0 / Enterprise |
+| PaddleOCR & PaddlePaddle (`paddleocr`, `paddlex`, `paddlepaddle`) | Apache-2.0 |
+| PyTorch & Torchvision (`torch`, `torchvision`) | BSD-3-Clause |
+| Hugging Face Transformers (`transformers`) | Apache-2.0 |
+| PyMuPDF (`pymupdf`) | AGPL-3.0 / Commercial |
+| OpenCV (`opencv-python`) | Apache-2.0 |
+| APTED (`apted`) | MIT |
+| RapidFuzz (`rapidfuzz`) | MIT |
+| lxml (`lxml`) | BSD-3-Clause |
+| NumPy / SciPy / Pandas / Pillow / Pydantic / PyYAML | BSD / MIT / HPND |
 
 ---
 
-## 4. Datasets and model weights (only if you use or redistribute them)
+## 4. Datasets and Model Weights
 
-This notice covers **source code only**. Datasets (PubTables-1M, FinTabNet.c,
-PubTabNet) and pre-trained model weights are separate works with their own terms
-and are **not** covered by the licenses above. Add separate entries if you use them.
-
----
-
-## Citation
-
-If you publish results computed with these metrics, please cite the original papers
-listed above.
-
+This notice covers **source code only**. The PubTables-1M dataset and any pre-trained or fine-tuned model weights (`*.pt`, `*.safetensors`) are not bundled in this repository and remain subject to their respective licenses and terms of use.

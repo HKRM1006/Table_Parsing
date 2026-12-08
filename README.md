@@ -332,3 +332,27 @@ ruff format --check src tests main.py
 - **PaddleOCR lỗi xung đột hoặc không tìm thấy thư viện:** đảm bảo đã tạo `.venv-paddle` riêng và đặt biến môi trường `PADDLE_OCR_PYTHON`.
 - **`Locked test evaluation already recorded`:** `src/reproduce/run_on_test.py` chặn chạy lặp cùng `(preset, manifest)` trên tập Test khóa. Để kiểm chứng lại kết quả cũ, dùng `python main.py reproduce <ID> --runs-root runs`.
 - **Chi tiết kỹ thuật bổ sung:** xem [docs/MIGRATION_MAP.md](docs/MIGRATION_MAP.md), [docs/MIGRATION_DECISIONS.md](docs/MIGRATION_DECISIONS.md), [docs/BUGS_FOUND.md](docs/BUGS_FOUND.md) và [docs/NOT_MIGRATED.md](docs/NOT_MIGRATED.md).
+
+---
+
+## 7. Trích dẫn & Bản quyền bên thứ ba
+
+Dự án sử dụng dữ liệu **PubTables-1M**, mô hình **Table Transformer (TATR)** và chỉ số đánh giá **TEDS**. Chi tiết bản quyền và giấy phép mã nguồn bên thứ ba xem tại [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+```bibtex
+@inproceedings{smock2022pubtables1m,
+  title={{PubTables-1M}: Towards Comprehensive Table Extraction From Unstructured Documents},
+  author={Smock, Brandon and Pesala, Rohith and Abraham, Robin},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={4634--4642},
+  year={2022}
+}
+
+@inproceedings{zhong2020image,
+  title={Image-Based Table Recognition: Data, Model, and Evaluation},
+  author={Zhong, Xu and ShafieiBavani, Elaheh and Jimeno Yepes, Antonio},
+  booktitle={European Conference on Computer Vision (ECCV)},
+  pages={564--580},
+  year={2020}
+}
+```
